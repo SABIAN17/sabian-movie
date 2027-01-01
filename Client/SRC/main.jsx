@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';import{createRoot}from'react-dom/client';import{Search,Play,Star,Bookmark,ExternalLink}from'lucide-react';import'./style.css';
-const API=(import.meta.env.VITE_API_URL||'http://localhost:4000').replace(/\\/$/,'');
+const API = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 function App(){const[items,setItems]=useState([]),[q,setQ]=useState(''),[busy,setBusy]=useState(true),[err,setErr]=useState(''),[saved,setSaved]=useState(()=>JSON.parse(localStorage.getItem('sabian-saved')||'[]'));
 async function load(path='/movies/trending'){setBusy(true);setErr('');try{let r=await fetch(API+path);if(!r.ok)throw Error('Server API belum siap.');let d=await r.json();setItems(d.results||[])}catch(e){setErr(e.message+' Pastikan API sudah dipublikasikan dan VITE_API_URL benar.')}finally{setBusy(false)}}
 useEffect(()=>{load()},[]);function search(e){e.preventDefault();load('/movies/search?q='+encodeURIComponent(q))}
